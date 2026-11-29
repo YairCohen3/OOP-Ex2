@@ -462,6 +462,7 @@ body:has(#user-badge.hidden) .topbar { display: none; }
 .att-check .att-nums span { padding: 5px 10px; border-radius: 8px; background: rgba(0,0,0,.22); font-size: 13.5px; }
 .att-check .att-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .att-check .att-actions button { min-height: 38px; font-size: 13.5px; }
+.att-check .att-retake-choice { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--rule); }
 .att-check a { font-weight: 600; }
 .sc-correct-row { display: flex; gap: 8px; margin-top: 14px; }
 .sc-correct-row .field-control { flex: 1; min-width: 0; }
@@ -3184,6 +3185,7 @@ module.exports = QRCode;
     let lastCoursePayload = '';
     let lastForumPayload = '';
     let lastPollPayload = '';
+    let retakeChoiceOpen = false;
     // Unread badges on the Questions and Polls tabs. What a user has seen is kept per user and lecture
     // in localStorage; anything that was on screen while its tab was open counts as read.
     const tabUnread = { forum: [], polls: [] };
@@ -3802,6 +3804,7 @@ module.exports = QRCode;
       lastForumPayload = '';
       lastPollPayload = '';
       tabUnread.forum = []; tabUnread.polls = [];
+      retakeChoiceOpen = false;
       byId('session-view-section').classList.remove('hidden');
       byId('view-session-id').textContent = currentSessionId;
       setLectureTitle(null);
@@ -4308,6 +4311,21 @@ module.exports = QRCode;
       const text = document.createElement('div'); text.textContent = c.message; box.appendChild(text);
       const actions = document.createElement('div'); actions.className = 'att-actions';
       const btn = (label, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.onclick = fn; actions.appendChild(b); };
+      // Retake opens a small choice: a new photo from the camera, or a photo file from this device.
+      // The choice stays open across the 5-second redraws until the lecturer picks or closes it.
+      const showRetakeChoice = () => {
+        const choice = document.createElement('div');
+        choice.className = 'att-actions att-retake-choice';
+        const option = (label, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.onclick = () => { retakeChoiceOpen = false; choice.remove(); fn(); }; choice.appendChild(b); };
+        option('Take photo', 'btn btn-ink', takeClassPhoto);
+        option('Choose photo', 'btn btn-quiet', () => byId('class-photo-file').click());
+        box.appendChild(choice);
+      };
+      const toggleRetakeChoice = () => {
+        const open = box.querySelector('.att-retake-choice');
+        retakeChoiceOpen = !open;
+        if (open) open.remove(); else showRetakeChoice();
+      };
       if (state.attendance_approved) {
         if (state.report_ready) {
           const link = document.createElement('a');
@@ -4319,13 +4337,16 @@ module.exports = QRCode;
       } else if (c.status === 'more_checkins') {
         // Spec: (א) cancel & open a new attendance round, (ב) retake the photo, (ג) approve & export
         btn('(a) Cancel & open new attendance', 'danger-btn', () => { if (confirm('Discard all check-ins of this round and open a new attendance QR?')) resetAttendanceFlow(); });
-        btn('(b) Retake photo', 'secondary-btn', () => byId('class-photo-file').click());
+        btn('(b) Retake photo', 'secondary-btn', toggleRetakeChoice);
         btn('(c) Approve & export Excel', 'success-btn', () => approveAttendance(true));
       } else if (c.status === 'more_people' || c.status === 'match') {
         btn('✓ Approve & export Excel', 'success-btn', () => approveAttendance(false));
-        btn('Retake photo', 'secondary-btn', () => byId('class-photo-file').click());
+        btn('Retake photo', 'secondary-btn', toggleRetakeChoice);
       }
       if (actions.childElementCount) box.appendChild(actions);
+      const canRetake = !state.attendance_approved && ['more_checkins', 'more_people', 'match'].includes(c.status);
+      if (!canRetake) retakeChoiceOpen = false;
+      else if (retakeChoiceOpen) showRetakeChoice();
     }
 
     async function approveAttendance(approveMismatch) {
