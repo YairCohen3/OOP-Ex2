@@ -18,15 +18,15 @@
 
 /* ---------- 1. Tokens ---------- */
 :root {
-  --ink: #eef2f6;        --ink-2: #cdd6e0;   --ink-3: #a7b4c2;
-  --rule: rgba(238,242,246,.11); --rule-2: rgba(238,242,246,.22);
-  --paper: #1f2a36;      --sheet: #243241;   --tint: #2b3b4d;
-  --field: #19222c;      --on-ink: #1f2a36;
-  --board: #19222c;      --board-2: #243241; --tray: #4b5562;
-  --chalk: #eef2f6;      --chalk-dim: #a7b4c2;
-  --marker: #5cd6e8;     --marker-hi: #9be6f1; --marker-ink: #062a30; --marker-edge: #2fa9bc;
-  --live: #52c78a;       --live-dark: #7fe0aa; --live-tint: rgba(82,199,138,.14); --live-ink: #0b2a1b;
-  --red: #ff8077;        --red-tint: rgba(255,128,119,.12); --red-ink: #3b0d0a;
+  --ink: #f3f6f9;        --ink-2: #dde4ec;   --ink-3: #c0cbd7;
+  --rule: rgba(238,242,246,.16); --rule-2: rgba(238,242,246,.30);
+  --paper: #172029;      --sheet: #223040;   --tint: #2c3d52;
+  --field: #121a22;      --on-ink: #172029;
+  --board: #111820;      --board-2: #223040; --tray: #4b5562;
+  --chalk: #f3f6f9;      --chalk-dim: #c0cbd7;
+  --marker: #6fdcec;     --marker-hi: #a6ebf4; --marker-ink: #062a30; --marker-edge: #2fa9bc;
+  --live: #66d39a;       --live-dark: #8be6b4; --live-tint: rgba(82,199,138,.14); --live-ink: #0b2a1b;
+  --red: #ff958d;        --red-tint: rgba(255,128,119,.12); --red-ink: #3b0d0a;
   --amber-tint: rgba(255,198,92,.12); --amber-ink: #ffc65c;
   --spine-1: #5cd6e8;    --spine-2: #52c78a; --spine-3: #ff9f7a; --spine-4: #e3c25c;
   --serif: "Bitter", "Frank Ruhl Libre", Rockwell, Georgia, serif;
@@ -67,16 +67,16 @@ svg { flex-shrink: 0; }
 .btn:active, .primary-btn:active, .secondary-btn:active, .success-btn:active, .danger-btn:active { transform: translateY(1px); }
 .btn svg, .primary-btn svg, .secondary-btn svg { width: 17px; height: 17px; }
 .btn:disabled, .primary-btn:disabled, .secondary-btn:disabled, .success-btn:disabled, .danger-btn:disabled { opacity: .55; cursor: wait; }
-.btn-ink, .primary-btn { background: var(--ink); color: var(--on-ink); box-shadow: 0 2px 0 #7f8c9b; }
+.btn-ink, .primary-btn { background: var(--ink); color: var(--on-ink); box-shadow: 0 2px 0 #98a5b3; }
 .btn-ink:hover, .primary-btn:hover { background: #ffffff; }
 .btn-marker { background: var(--marker); color: var(--marker-ink); font-weight: 700; box-shadow: 0 2px 0 var(--marker-edge); }
 .btn-marker:hover { background: var(--marker-hi); }
 .btn-live, .success-btn { background: var(--live); color: var(--live-ink); }
 .btn-live:hover, .success-btn:hover { background: #18784f; }
 .secondary-btn { background: var(--tint); color: var(--ink); }
-.secondary-btn:hover { background: #344659; }
+.secondary-btn:hover { background: #36495f; }
 .btn-quiet { background: var(--tint); color: var(--ink); }
-.btn-quiet:hover { background: #344659; }
+.btn-quiet:hover { background: #36495f; }
 .danger-btn { background: var(--red); color: var(--red-ink); }
 .danger-btn:hover { background: #ff9b93; }
 .btn-danger-quiet { background: transparent; color: var(--red); border: 1px solid rgba(255,128,119,.4); }
@@ -94,14 +94,14 @@ svg { flex-shrink: 0; }
 textarea { min-height: 96px; resize: vertical; line-height: 1.55; }
 input[type="file"] { width: 100%; padding: 9px; border: 1px dashed var(--rule-2); border-radius: 10px; background: var(--field); font-size: 14px; }
 .field-control:focus, .form-input:focus, textarea:focus, input:focus { border-color: var(--ink-2); box-shadow: 0 0 0 3px rgba(255,213,74,.55); }
-.field-control::placeholder, .form-input::placeholder, textarea::placeholder { color: #7f8c9b; }
+.field-control::placeholder, .form-input::placeholder, textarea::placeholder { color: #98a5b3; }
 .field-short { max-width: 180px; }
 .hint { display: block; margin-top: 6px; color: var(--ink-3); font-size: 13px; line-height: 1.5; }
 
 /* ---------- 5. Top bar (mobile) / side rail (desktop) ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  height: 62px; padding: 0 16px; background: rgba(25,34,44,.96); border-bottom: 1px solid var(--rule); backdrop-filter: blur(10px);
+  height: 62px; padding: 0 16px; background: rgba(17,24,32,.96); border-bottom: 1px solid var(--rule); backdrop-filter: blur(10px);
 }
 body:has(#user-badge.hidden) .topbar { display: none; }
 .brand { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 0; border: 0; background: none; text-align: start; }
@@ -1017,6 +1017,10 @@ html[dir="rtl"] .feedback-item { border-radius: var(--r) 0 0 var(--r); }
 /* Text written by users takes its direction from its own first letters (English in a Hebrew page and vice versa) */
 #ai-summary-text li, .forum-post > p, .forum-reply, .feedback-item p,
 .my-review-text, .my-review-cols li, .sub-review, .sub-lists li, .poll-comment p, #summary-editor, #session-forum-input { unicode-bidi: plaintext; }
+
+/* Unread counts on the lecture tabs */
+.session-tabs button { position: relative; }
+.tab-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; margin-inline-start: 8px; padding: 0 6px; border-radius: 999px; background: var(--red); color: var(--red-ink); font-size: 12px; font-weight: 700; line-height: 1; vertical-align: 1px; }
 
 /* ---------- Slate theme: values the token flip cannot express ---------- */
 #app-toast.error { color: var(--red-ink); }
@@ -3180,6 +3184,52 @@ module.exports = QRCode;
     let lastCoursePayload = '';
     let lastForumPayload = '';
     let lastPollPayload = '';
+    // Unread badges on the Questions and Polls tabs. What a user has seen is kept per user and lecture
+    // in localStorage; anything that was on screen while its tab was open counts as read.
+    const tabUnread = { forum: [], polls: [] };
+    function tabSeenKey(kind) { return `sc-seen-${kind}:${(currentUser && currentUser.email) || ''}:${currentSessionId}`; }
+    function readSeen(kind) { try { return new Set(JSON.parse(localStorage.getItem(tabSeenKey(kind)) || '[]')); } catch (e) { return new Set(); } }
+    function saveSeen(kind, seen) { try { localStorage.setItem(tabSeenKey(kind), JSON.stringify([...seen].slice(-3000))); } catch (e) {} }
+    function collectUnread(kind, items) {
+      const keys = [];
+      (items || []).forEach(item => {
+        if (kind === 'forum') {
+          keys.push(`p${item.id}`);
+          if (item.reply) keys.push(`p${item.id}:lecturer`);
+          (item.replies || []).forEach((r, i) => keys.push(`p${item.id}r${r.id != null ? r.id : i}`));
+        } else {
+          keys.push(`poll${item.poll_id}`);
+          (item.comments || []).forEach((c, i) => keys.push(`poll${item.poll_id}c${c.id != null ? c.id : i}`));
+        }
+      });
+      tabUnread[kind] = keys;
+      updateTabBadges();
+    }
+    function updateTabBadges() {
+      const inSession = !byId('session-view-section').classList.contains('hidden') && document.visibilityState !== 'hidden';
+      [['forum', 'tab-forum'], ['polls', 'tab-polls']].forEach(([kind, tabId]) => {
+        const tab = byId(tabId);
+        if (!tab) return;
+        let count = 0;
+        if (currentUser && currentSessionId && (kind === 'forum' || currentUser.role === 'student')) {
+          const seen = readSeen(kind);
+          const keys = tabUnread[kind] || [];
+          if (inSession && tab.classList.contains('active')) {
+            if (keys.some(k => !seen.has(k))) { keys.forEach(k => seen.add(k)); saveSeen(kind, seen); }
+          } else count = keys.filter(k => !seen.has(k)).length;
+        }
+        let badge = tab.querySelector('.tab-badge');
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'tab-badge';
+          badge.setAttribute('data-no-translate', '');
+          tab.appendChild(badge);
+        }
+        badge.textContent = count > 99 ? '99+' : String(count);
+        badge.classList.toggle('hidden', count === 0);
+      });
+    }
+    document.addEventListener('visibilitychange', () => { if (currentUser) updateTabBadges(); });
     let notificationState = {unread_total:0,unread_by_course:{},items:[]};
     let notificationInitialized = false;
     let notificationMutationVersion = 0;
@@ -3751,6 +3801,7 @@ module.exports = QRCode;
       currentSessionIsActive = Boolean(isActive);
       lastForumPayload = '';
       lastPollPayload = '';
+      tabUnread.forum = []; tabUnread.polls = [];
       byId('session-view-section').classList.remove('hidden');
       byId('view-session-id').textContent = currentSessionId;
       setLectureTitle(null);
@@ -3882,6 +3933,7 @@ module.exports = QRCode;
         if (!response.ok) throw new Error('Could not load forum');
         const posts = await response.json();
         if (sessionId !== currentSessionId) return;
+        collectUnread('forum', posts);
         const signature = JSON.stringify(posts);
         if (signature === lastForumPayload) return;
         lastForumPayload = signature;
@@ -3993,6 +4045,7 @@ module.exports = QRCode;
         if (!response.ok) throw new Error('Could not load polls');
         const polls = await response.json();
         if (sessionId !== currentSessionId) return;
+        collectUnread('polls', polls);
         const signature = JSON.stringify(polls);
         if (signature === lastPollPayload) return;
         lastPollPayload = signature;
@@ -5309,6 +5362,7 @@ module.exports = QRCode;
       document.querySelectorAll('.session-extras-grid [data-panel]').forEach(panel => {
         panel.classList.toggle('tab-hidden', panel.dataset.panel !== name);
       });
+      updateTabBadges();
     }
 
     // Lecture summaries come from Gemini as light Markdown: headings, bullets, bold. Escape first, then format.
