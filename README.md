@@ -11,7 +11,7 @@ Yair Cohen ([@YairCohen3](https://github.com/YairCohen3)) & Yaari Meirovich ([@Y
 ## Demo video
 <div align="center">
 
-https://github.com/user-attachments/assets/b1751bc5-bb8d-4c0e-ba0b-f72ddcd858f8
+[https://github.com/user-attachments/assets/b1751bc5-bb8d-4c0e-ba0b-f72ddcd858f8](https://github.com/user-attachments/assets/f16869c8-5886-4208-bb36-c849fa781626)
 
 <sub>2-minute tour · lecturer on a laptop, student on a phone · English narration</sub>
 
